@@ -13,6 +13,11 @@ version = ext.mod_version
 
 loom {
     clientOnlyMinecraftJar()
+    runs {
+        client {
+            programArguments.add('--offlineDeveloperMode')
+        }
+    }
 }
 
 processResources {
