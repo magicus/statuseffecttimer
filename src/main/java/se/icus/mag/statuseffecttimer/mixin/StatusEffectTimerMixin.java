@@ -7,7 +7,6 @@ package se.icus.mag.statuseffecttimer.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -38,11 +37,10 @@ public abstract class StatusEffectTimerMixin {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
+                                    "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
                             shift = At.Shift.AFTER))
     private void onExtractEffects(
             GuiGraphicsExtractor context,
-            DeltaTracker deltaTracker,
             CallbackInfo c,
             @Local MobEffectInstance statusEffectInstance,
             @Local(ordinal = 2) int x,

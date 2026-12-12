@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0+26.4 - 2026-12-12
+
+### Added
+
+- Support for Minecraft 26.4
+
 ## 2.0.0+26.3 - 2026-09-17
 
 ### Added
